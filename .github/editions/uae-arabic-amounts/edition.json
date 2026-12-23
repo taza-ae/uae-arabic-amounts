@@ -1,0 +1,44 @@
+{
+  "name": "uae-arabic-amounts",
+  "github": "taza-ae/uae-arabic-amounts",
+  "doi": "",
+  "title": "UAE Dirham Amounts in Arabic Words: Test Set",
+  "subtitle": "1,501 dirham amounts in Arabic and English words, each word with its grammar rule",
+  "pretty_name": "UAE dirham amounts in Arabic and English words: rule-tagged test set and library scores",
+  "licence": {
+    "hf": {"license": "cc-by-4.0"},
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/amounts.csv",
+    "data/amounts.jsonl",
+    "data/numbers.csv",
+    "data/rules.csv",
+    "results/library-scores.csv",
+    "results/failures-by-rule.csv",
+    "review/native-review-sheet.csv",
+    "RULES.md",
+    "ARABIC-REVIEW.md",
+    "SOURCES.md",
+    "DATA.md",
+    "LICENSE-DATA.md",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "llms.txt"
+  ],
+  "hf_images": ["figures/library-scores.svg"],
+  "cover": ".github/social-preview.png",
+  "hf_tags": ["arabic", "uae", "dubai", "number-to-words", "tafqit", "currency", "dirham", "evaluation", "benchmark", "grammar"],
+  "hf_size": "1K<n<10K",
+  "hf_configs": [
+    {"config_name": "amounts", "data_files": "data/amounts.csv", "default": true},
+    {"config_name": "numbers", "data_files": "data/numbers.csv"},
+    {"config_name": "rules", "data_files": "data/rules.csv"},
+    {"config_name": "library_scores", "data_files": "results/library-scores.csv"}
+  ],
+  "kaggle_keywords": ["languages", "arabic", "finance", "nlp", "linguistics"],
+  "notebook_title": "Arabic dirham amounts: check a library",
+  "credit_line": "Source: Taza (https://taza.ae), uae-arabic-amounts",
+  "notebook_tags": ["beginner", "pandas", "nlp"]
+}

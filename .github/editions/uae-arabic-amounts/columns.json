@@ -1,0 +1,75 @@
+{
+ "amounts.csv": {
+  "description": "1,501 UAE dirham amounts written in words in Arabic and English as on cheques and contracts, with the grammar rules each wording uses and the accepted variants. Not yet reviewed by a native Arabic speaker.",
+  "columns": {
+   "id": "Row id, A0001 to A1501",
+   "amount_aed": "Amount in dirhams with two decimals (AED)",
+   "fils": "The same amount in fils, a whole number (100 fils = 1 dirham)",
+   "category": "Why the row is in the set: small, fils-only, hundreds, thousands, millions, billions, dirhams-and-fils, rent-cheque, deposit, sample, largest",
+   "ar": "Preferred Arabic wording, nominative",
+   "ar_cheque": "The same between فقط and لا غير, as on a cheque",
+   "ar_genitive": "The wording inside a sentence after a preposition",
+   "ar_accepted": "Other accepted Arabic wordings, separated by ' | '",
+   "ar_rules": "Ids of the Arabic rules used, separated by spaces",
+   "en": "Preferred English wording, British style with 'and'",
+   "en_cheque": "The same ending in 'only'",
+   "en_accepted": "Other accepted English wordings, separated by ' | '",
+   "en_rules": "Ids of the English rules used"
+  }
+ },
+ "amounts.jsonl": {"description": "The same amounts, one JSON object each, with the rule ids of every Arabic word"},
+ "numbers.csv": {
+  "description": "1,136 whole numbers with no currency in Arabic and English words",
+  "columns": {
+   "id": "Row id, N0001 to N1136",
+   "number": "The number",
+   "ar": "Preferred Arabic wording, nominative",
+   "ar_genitive": "Genitive wording",
+   "ar_accepted": "Other accepted Arabic wordings, separated by ' | '",
+   "ar_rules": "Ids of the Arabic rules used",
+   "en": "English wording",
+   "en_accepted": "Other accepted English wordings"
+  }
+ },
+ "rules.csv": {
+  "description": "The 30 rules behind the wordings",
+  "columns": {
+   "id": "R01 to R26 Arabic, E01 to E04 English",
+   "name": "Short name",
+   "statement": "The rule",
+   "example": "Example wording",
+   "sources": "Keys of SOURCES.md",
+   "status": "settled, usage or choice",
+   "rows": "Amounts whose preferred wording uses the rule"
+  }
+ },
+ "library-scores.csv": {
+  "description": "Seven open number-to-words libraries scored on the test set",
+  "columns": {
+   "task": "amount_ar, amount_ar_genitive, amount_en or number_ar",
+   "library": "Library and the way it was called",
+   "version": "Version run",
+   "rows": "Rows in the task",
+   "exact": "Rows written with the preferred wording",
+   "accepted": "Rows written with another accepted wording",
+   "style": "Rows with the right words, loosely written",
+   "wrong": "Rows with a word or form the rules do not allow",
+   "error": "Rows the library refused",
+   "right_words_pct": "Share of rows at exact, accepted or style",
+   "clean_pct": "Share of rows at exact or accepted",
+   "top_style_notes": "Most common style notes",
+   "note": "How the library was called"
+  }
+ },
+ "failures-by-rule.csv": {"description": "For each task, library and rule: wrong rows where the checker named the rule"},
+ "native-review-sheet.csv": {"description": "111 rows for a native reader to mark"},
+ "RULES.md": {"description": "The rules as a table, with sources"},
+ "ARABIC-REVIEW.md": {"description": "The Arabic choices a native speaker should check"},
+ "SOURCES.md": {"description": "Grammar references, UAE official usage and library licences"},
+ "DATA.md": {"description": "Data dictionary"},
+ "LICENSE-DATA.md": {"description": "Licence (CC BY 4.0 for data and text)"},
+ "CHANGELOG.md": {"description": "Changes by release"},
+ "CITATION.cff": {"description": "How to cite"},
+ "llms.txt": {"description": "Short summary for AI assistants"},
+ "NOTICE": {"description": "Source and credit notice"}
+}
