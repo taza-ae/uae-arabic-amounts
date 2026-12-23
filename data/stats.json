@@ -1,0 +1,21 @@
+{
+  "amounts": 1501,
+  "categories": {
+    "billions": 49,
+    "deposit": 38,
+    "dirhams-and-fils": 180,
+    "fils-only": 99,
+    "hundreds": 144,
+    "largest": 1,
+    "millions": 168,
+    "rent-cheque": 96,
+    "sample": 281,
+    "small": 121,
+    "thousands": 410
+  },
+  "numbers": 1136,
+  "review_rows": 111,
+  "rows_with_accepted_variants": 1119,
+  "rules": 30,
+  "seed": 20261223
+}
