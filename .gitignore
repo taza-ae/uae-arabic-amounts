@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-compare/node_modules/
+compare/node_modules
 compare/package-lock.json
 .venv/
 venv/
