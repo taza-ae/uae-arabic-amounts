@@ -1,0 +1,43 @@
+name: An Arabic wording is wrong or should be accepted
+description: A wording the test set prefers that reads wrong to you, or a correct wording the checker grades as wrong.
+title: "[arabic] "
+labels: ["arabic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Native readers are who this test set needs most.
+        If you can, say where you learned or use Arabic (country), and name a grammar reference if you have one.
+  - type: input
+    id: amount
+    attributes:
+      label: Amount
+      description: For example 101.00, or the row id from data/amounts.csv (A0102).
+    validations:
+      required: true
+  - type: input
+    id: ours
+    attributes:
+      label: What the test set writes
+    validations:
+      required: true
+  - type: input
+    id: yours
+    attributes:
+      label: What you would write
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where would you write it that way
+      options:
+        - On a cheque
+        - In a contract or official letter
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, and a reference if you have one

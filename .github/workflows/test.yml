@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+      - name: the data files are what the rules produce
+        run: python tools/build.py --check
+      - name: the published scores are what the saved outputs give
+        run: python compare/score.py --check

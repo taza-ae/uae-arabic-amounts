@@ -1,0 +1,12 @@
+{
+  "title": "uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker",
+  "description": "A test set of 1,501 UAE dirham amounts and 1,136 whole numbers written in words in Arabic and English as on UAE cheques and contracts, every Arabic word tagged with the grammar rule behind it and every rule with its source, plus a checker that grades any wording and names the rule broken, and the saved output and scores of seven open number-to-words libraries. The Arabic is not yet reviewed by a native speaker. Source: Taza (https://taza.ae), uae-arabic-amounts.",
+  "upload_type": "dataset",
+  "creators": [{"name": "Taza"}],
+  "license": "CC-BY-4.0",
+  "keywords": ["Arabic", "UAE", "Dubai", "dirham", "tafqit", "amount in words", "number to words", "cheque", "grammar", "evaluation"],
+  "related_identifiers": [
+    {"identifier": "https://taza.ae/", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://github.com/taza-ae/dubai-rent-cheques", "relation": "isDerivedFrom", "scheme": "url"}
+  ]
+}

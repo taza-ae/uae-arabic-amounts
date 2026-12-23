@@ -1,0 +1,30 @@
+name: I read the review sheet
+description: Send back review/native-review-sheet.csv with your marks, or a part of it.
+title: "[review] "
+labels: ["native-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The sheet has 111 rows. Fill in `ok_yes_no`, and `i_would_write` where you would write it differently.
+        Attach the file or paste the rows you changed. We name reviewers in ARABIC-REVIEW.md only with permission.
+  - type: input
+    id: background
+    attributes:
+      label: Your Arabic
+      description: Native speaker of which country, and any work with cheques, contracts or teaching grammar.
+    validations:
+      required: true
+  - type: textarea
+    id: rows
+    attributes:
+      label: The rows you would change
+      description: Row id, what you would write, and a note.
+    validations:
+      required: true
+  - type: checkboxes
+    id: name
+    attributes:
+      label: Credit
+      options:
+        - label: You may name me as a reviewer in ARABIC-REVIEW.md

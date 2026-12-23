@@ -18,7 +18,7 @@ R16,hundreds-in-one-word,300 to 900 are written as one word.,ثلاثمائة، 
 R17,hundred-spelling,"«مائة» with the silent alif is the spelling of UAE federal legislation. «مئة», the spelling the language academies prefer, is accepted.",مائة / مئة,G7 G8,choice,963
 R18,fils-part,Fils follow the dirhams after «و» and take their own agreement. An amount under one dirham is written in fils alone.,ألف وخمسمائة درهم وخمسون فلساً,G10 G12,usage,365
 R19,fils-plural,"The plural after 3 to 10 is «فلوس», as the Central Bank of the UAE writes it. The classical plural of paucity «أفلس» is accepted.",خمسة فلوس,G10 G13,choice,68
-R20,cheque-frame,"On a cheque the amount opens with «فقط» and closes with «لا غير», so nothing can be added before or after it.",فقط ألف درهم لا غير,G11 G12,usage,0
+R20,cheque-frame,"On a cheque the amount opens with «فقط» and closes with «لا غير», so nothing can be added before or after it.",فقط ألف درهم لا غير,G11 G12,usage,1501
 R21,zero,Zero is written «صفر درهم».,صفر درهم,G6,choice,1
 R22,tanween-alif,"The accusative singular of the noun is written with its alif. The tanween mark may sit on the alif (درهماً, as on Central Bank pages), before it (درهمًا) or be left out (درهما); a noun without the alif (درهم) is wrong after 11 to 99.",درهماً / درهمًا / درهما,G10 G2,settled,952
 R23,billion-word,"10⁹ is «مليار». «بليون», which some UAE texts use, is accepted.",مليار درهم,G6,choice,134

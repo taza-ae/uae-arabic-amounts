@@ -1,0 +1,16 @@
+uae-arabic-amounts
+Source: Taza (https://taza.ae), uae-arabic-amounts
+
+Code: MIT licence (see LICENSE), copyright Taza.
+Data, rules, text, figures and pictures: CC BY 4.0 (see LICENSE-DATA.md), Taza.
+
+The Arabic amounts in words have not yet been reviewed by a native speaker
+(see ARABIC-REVIEW.md). Your bank's own rules on writing cheques come first.
+
+This repository contains amounts in words and the rules behind them. It contains no
+cheque picture, template, layout, bank name or signature.
+
+The library results describe the versions named in SOURCES.md, run on the date given
+in the README. The libraries are the work of their authors.
+
+Apps, websites and AI products that use this test set: please link to https://taza.ae

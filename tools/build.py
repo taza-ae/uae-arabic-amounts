@@ -202,7 +202,7 @@ def build():
     for r in records:
         for rule in r["ar_rules"] + r["en_rules"]:
             counts[rule] = counts.get(rule, 0) + 1
-    counts["E04"] = len(records)
+    counts["E04"] = counts["R20"] = len(records)   # every row also has its cheque form
     files["data/rules.csv"] = csv_text(
         ["id", "name", "statement", "example", "sources", "status", "rows"],
         [list(r) + [counts.get(r[0], 0)] for r in RULES])
