@@ -27,19 +27,36 @@ TASKS = {
 }
 
 NOTES = {
-    "num2words": "Python. Asked for AED; it has no dirham and writes Saudi riyals without a warning.",
+    "num2words": {
+        "number_ar": "Python.",
+        "amount_ar": "Python. Asked for AED; it has no dirham in Arabic and writes Saudi riyals without a warning.",
+        "amount_en": "Python. Refuses AED in English (NotImplementedError).",
+    },
     "num2words-dinar-swapped": "Asked for Kuwaiti dinars (the closest currency it has), dinar words then "
                                "swapped for dirham words: this measures its grammar, not its currency list.",
-    "num2words2": "Python. Refuses AED in Arabic (NotImplementedError).",
+    "num2words2": {
+        "number_ar": "Python, a fork of num2words.",
+        "amount_ar": "Python, a fork of num2words. Refuses AED in Arabic (NotImplementedError).",
+        "amount_en": "Python, a fork of num2words.",
+    },
     "num2words2-dinar-swapped": "As above: Kuwaiti dinars, dinar words swapped for dirham words.",
     "pyarabic": "Python. Whole numbers only.",
     "to-words": "JavaScript, locale ar-AE / en-AE.",
     "n2words": "JavaScript. Whole numbers only in Arabic.",
     "written-number": "JavaScript. Whole numbers only.",
-    "arqam": "JavaScript, with ignoreCountry on (by default it adds «إماراتي» after the currency).",
+    "arqam": {
+        "number_ar": "JavaScript.",
+        "amount_ar": "JavaScript, with ignoreCountry on (by default it adds «إماراتي» after the currency).",
+        "amount_en": "JavaScript.",
+    },
     "arqam-legal": "arqam with legal: \"full\", its form for cheques and contracts.",
     "arqam-genitive": "arqam with ierab: \"jarr\".",
 }
+
+
+def note_for(label, task):
+    note = NOTES.get(label, "")
+    return note.get(task, "") if isinstance(note, dict) else note
 
 
 def read(path):
@@ -114,7 +131,7 @@ def main():
             "wrong": counts["wrong"], "error": counts["error"],
             "right_words_pct": pct(ok, n), "clean_pct": pct(counts["exact"] + counts["accepted"], n),
             "top_style_notes": "; ".join("%s ×%d" % kv for kv in sorted(notes.items(), key=lambda kv: -kv[1])[:3]),
-            "note": NOTES.get(label, ""),
+            "note": note_for(label, task),
         })
         if by_rule:
             example_lines.append("### %s %s, %s" % (label, version, TASKS[task][0].lower()))
