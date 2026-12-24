@@ -18,8 +18,8 @@ there, every rule carries its source, and a checker grades any wording as **exac
 > [ARABIC-REVIEW.md](ARABIC-REVIEW.md), with a sheet of 111 rows to mark.
 
 **Asked for UAE dirhams in Arabic, num2words 0.5.14 writes Saudi riyals for all 1,501 amounts and gives no
-warning.** to-words 7.7.5 has the dirham but writes 101 as «مائة وواحد درهم»; 255 of its 1,501 amounts have a wrong
-word. arqam 2.0.3 writes every amount with accepted words ([results](results/library-scores.md)).
+warning.** to-words 7.7.5 has the dirham but writes 101 as «مائة وواحد درهم», and it has a wrong word
+in 255 of the 1,501 amounts. arqam 2.0.3 writes every amount with accepted words ([results](results/library-scores.md)).
 
 [Rules](RULES.md) · [Library results](#what-the-libraries-get-wrong) · [Score your own](#score-your-own-library) · [Data](DATA.md) · [What a native reader has to confirm](ARABIC-REVIEW.md) · [How to credit](#how-to-credit) · [Dubai rents and prices on taza.ae](https://taza.ae/dubai/)
 
@@ -40,7 +40,7 @@ AED 12,502, as on a cheque, with the rules behind each word:
 | درهم | R08 hundred-thousand-noun · R10 last-word-governs |
 | ودرهمان | R02 two-is-the-dual · R14 one-or-two-after-a-round-part · R11 |
 
-«اثنا عشر ألفاً وخمسمائة درهم ودرهمان» · Twelve thousand five hundred and two dirhams
+In full: «اثنا عشر ألفاً وخمسمائة درهم ودرهمان», twelve thousand five hundred and two dirhams.
 
 ## Quick start
 
