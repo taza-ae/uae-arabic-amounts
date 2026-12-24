@@ -276,11 +276,15 @@ that the Arabic is not yet reviewed by a native speaker. A short summary is in [
 
 ## More open data from Taza
 
-- [dubai-rent-cheques](https://github.com/taza-ae/dubai-rent-cheques): rent cheque dates, amounts and words, Python and JavaScript
-- [dubai-housing-docs-bench](https://github.com/taza-ae/dubai-housing-docs-bench): synthetic Dubai housing documents for document-reading models
-- [dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs): everything paid before the keys, with sources
-- [dubai-area-names](https://github.com/taza-ae/dubai-area-names): Dubai area names in English and Arabic
-- The whole library: [github.com/taza-ae](https://github.com/taza-ae)
+- [Dubai rent cheques](https://github.com/taza-ae/dubai-rent-cheques): payment dates and amounts, with each amount
+  in English and Arabic words, for Python and JavaScript
+- [Dubai housing documents bench](https://github.com/taza-ae/dubai-housing-docs-bench): 600 made-up contracts,
+  bills and cheques in English and Arabic, to test how well a model reads them
+- [UAE place names bench](https://github.com/taza-ae/uae-place-names-bench): a test of how well search models match
+  place names written in Arabic and in English
+- [Dubai property glossary](https://github.com/taza-ae/dubai-property-glossary): property and tenancy terms in
+  English and Arabic, as the laws write them
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Rent
 cheques, deposits and contracts in two languages are its daily paperwork, which is where this test set comes from.
