@@ -4,7 +4,7 @@
   "doi": "",
   "title": "UAE Dirham Amounts in Arabic Words: Test Set",
   "subtitle": "1,501 dirham amounts in Arabic and English words, with the rule behind each word",
-  "pretty_name": "UAE dirham amounts in Arabic and English words: rule-tagged test set and library scores",
+  "pretty_name": "UAE dirham amounts in Arabic and English words, rule-tagged test set and library scores",
   "licence": {
     "hf": {
       "license": "cc-by-4.0"
