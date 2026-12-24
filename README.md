@@ -25,7 +25,7 @@ words and has a clear mistake in 19 («ألفان درهم» for «ألفا در
 in the thousands, and are written like «مائة وواحد درهم», a form still waiting for a native reader's verdict
 ([results](results/library-scores.md)).
 
-[Rules](RULES.md) · [Library results](#what-the-libraries-get-wrong) · [Score your own](#score-your-own-library) · [Data](DATA.md) · [What a native reader has to confirm](ARABIC-REVIEW.md) · [How to credit](#how-to-credit) · [Dubai rents and prices on taza.ae](https://taza.ae/dubai/)
+[Rules](RULES.md) · [Library results](#what-the-libraries-get-wrong) · [Score your own](#score-your-own-library) · [Data](DATA.md) · [What a native reader has to confirm](ARABIC-REVIEW.md) · [How to credit](#how-to-credit) · [Dubai rents and prices on taza.ae](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=uae-arabic-amounts&utm_content=readme)
 
 <p align="center">
   <img src="figures/library-scores.svg" alt="Bar chart: share of test rows each open library writes with accepted words. Dirham amounts in Arabic: arqam 100%, to-words 83% with 16% disputed and 1% wrong, num2words with dinar words swapped 53%, num2words asked for AED 0% (it writes riyals), num2words2 asked for AED 0% (it refuses). Whole numbers in Arabic: arqam and n2words 100%, to-words 92%, num2words2 72%, num2words 71%, written-number 42%, PyArabic 18%." width="100%">
@@ -294,12 +294,12 @@ that the Arabic is not yet reviewed by a native speaker. A short summary is in [
   place names written in Arabic and in English
 - [Dubai property glossary](https://github.com/taza-ae/dubai-property-glossary): property and tenancy terms in
   English and Arabic, as the laws write them
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-arabic-amounts&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Rent
 cheques, deposits and contracts in two languages are its daily paperwork, which is where this test set comes from.
-See [rents and sale prices for every area and building of Dubai](https://taza.ae/dubai/), or
-[how Taza manages rented homes for owners](https://taza.ae/management/).
+See [rents and sale prices for every area and building of Dubai](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=uae-arabic-amounts&utm_content=readme), or
+[how Taza manages rented homes for owners](https://taza.ae/management/?utm_source=github&utm_medium=referral&utm_campaign=uae-arabic-amounts&utm_content=readme).
 
 ## ملخص بالعربية
 
