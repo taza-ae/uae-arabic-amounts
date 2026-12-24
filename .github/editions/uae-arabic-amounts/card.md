@@ -25,14 +25,15 @@ Synced from GitHub release [{{REF}}]({{RELEASE_URL}}).
 Versions run on 23 December 2026 over the dirham amounts in Arabic. "Right words" counts rows where every word is
 an accepted one.
 
-| Library | Right words | What happens |
-|---|---|---|
-| arqam 2.0.3 | 100.0% | a comma before the fils on 266 rows |
-| to-words 7.7.5 (ar-AE) | 83.0% | «مائة وواحد درهم» for 101 |
-| num2words 0.5.14, asked for AED | 0.0% | writes Saudi riyals, no warning |
-| num2words2 1.1.0, asked for AED | 0.0% | refuses every row |
+| Library | Right words | Disputed rows | Wrong rows | What happens |
+|---|---|---|---|---|
+| arqam 2.0.3 | 100.0% | 0 | 0 | a comma before the fils on 266 rows |
+| to-words 7.7.5 (ar-AE) | 83.0% | 236 | 19 | disputed: «مائة وواحد درهم» for 101; wrong: «ألفان درهم» at the end of a larger amount |
+| num2words 0.5.14, asked for AED | 0.0% | 0 | 1,501 | writes Saudi riyals, no warning |
+| num2words2 1.1.0, asked for AED | 0.0% | 0 | 0 | refuses every row |
 
-All tasks and libraries: `library-scores.csv`. A low score here says nothing about other languages or currencies.
+"Disputed" rows end in 01 or 02, in the dirhams or in the thousands, and are written in a way the grammar references
+do not give but people do use; a native reader has yet to settle them. All tasks and libraries: `library-scores.csv`. A low score here says nothing about other languages or currencies.
 
 ## Files
 
@@ -43,7 +44,7 @@ All tasks and libraries: `library-scores.csv`. A low score here says nothing abo
 | `numbers.csv` | Whole numbers with no currency |
 | `rules.csv`, `RULES.md` | 26 Arabic and 4 English rules: statement, example, sources, status |
 | `library-scores.csv`, `failures-by-rule.csv` | Seven open libraries scored on the set |
-| `native-review-sheet.csv` | 111 rows for a native reader to mark |
+| `native-review-sheet.csv` | 108 rows for a native reader to mark |
 | `ARABIC-REVIEW.md`, `SOURCES.md`, `DATA.md` | Open questions, references, column meanings |
 
 ## Method and limits

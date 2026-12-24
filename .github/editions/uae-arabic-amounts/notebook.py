@@ -15,7 +15,7 @@ import glob
 
 import pandas as pd
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/uae-arabic-amounts/v1.0.0/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/uae-arabic-amounts/v1.0.1/"
 CREDIT = "Source: Taza (https://taza.ae), uae-arabic-amounts"
 
 
@@ -70,7 +70,7 @@ wrong[["amount_aed", "ar", "theirs", "ar_rules"]].head(10)
 
 # %%
 scores = pd.read_csv(path("library-scores.csv", "results/"), keep_default_na=False)
-scores[["task", "library", "version", "rows", "right_words_pct", "clean_pct", "wrong", "error"]]
+scores[["task", "library", "version", "rows", "right_words_pct", "clean_pct", "disputed", "wrong", "error"]]
 
 # %% [markdown]
 # Credit: Taza (https://taza.ae), uae-arabic-amounts. Data CC BY 4.0; code MIT, see the GitHub repository.

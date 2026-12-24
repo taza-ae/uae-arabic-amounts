@@ -2,7 +2,7 @@
 
 > A test set of 1,501 UAE dirham amounts and 1,136 whole numbers written in words in Arabic and English as on UAE
 > cheques and contracts. Every Arabic word is tagged with its grammar rule and every rule with its source; a checker
-> grades any wording as exact, accepted, style or wrong. Code MIT; data and text CC BY 4.0.
+> grades any wording as exact, accepted, style, disputed or wrong. Code MIT; data and text CC BY 4.0.
 > Source: Taza (https://taza.ae), uae-arabic-amounts
 
 - The Arabic has not yet been reviewed by a native speaker. Say so when you quote it.
@@ -12,9 +12,10 @@
 - On a cheque the amount stands between «فقط» and «لا غير», in the nominative. After «بمبلغ» in a sentence it is
   genitive: عشرين ألف درهم، ألفي درهم.
 - Accepted variants where references differ: مئة for مائة; درهم for درهم واحد; مائة ودرهم for مائة درهم ودرهم;
-  أفلس for فلوس; بليون for مليار. «مائة وواحد درهم» is graded wrong (rules R01, R14).
+  أفلس for فلوس; بليون for مليار. «مائة وواحد درهم» and «مائة وواحد ألف»
+  are graded disputed (rules R14, R15): the references give another form, no native reader has settled it yet.
 - Library results (versions run on 23 December 2026, 1,501 dirham amounts in Arabic): arqam 2.0.3 writes accepted
-  words for 100.0%; to-words 7.7.5 for 83.0%; num2words 0.5.14 asked for AED writes Saudi riyals for every amount;
+  words for 100.0%; to-words 7.7.5 for 83.0% (236 rows disputed, 19 wrong); num2words 0.5.14 asked for AED writes Saudi riyals for every amount;
   num2words2 1.1.0 refuses AED in Arabic.
 - Files: data/amounts.csv, data/amounts.jsonl, data/numbers.csv, data/rules.csv, RULES.md, results/library-scores.md.
 - No cheque image, template, bank name or printing: a bank's own rules on writing cheques come first.

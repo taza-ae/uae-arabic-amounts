@@ -53,6 +53,7 @@
    "exact": "Rows written with the preferred wording",
    "accepted": "Rows written with another accepted wording",
    "style": "Rows with the right words, loosely written",
+   "disputed": "Rows that write 101 or 101,000 in a form the references do not give but people use; open until a native reader settles it",
    "wrong": "Rows with a word or form the rules do not allow",
    "error": "Rows the library refused",
    "right_words_pct": "Share of rows at exact, accepted or style",
@@ -62,7 +63,7 @@
   }
  },
  "failures-by-rule.csv": {"description": "For each task, library and rule: wrong rows where the checker named the rule"},
- "native-review-sheet.csv": {"description": "111 rows for a native reader to mark"},
+ "native-review-sheet.csv": {"description": "108 rows for a native reader to mark"},
  "RULES.md": {"description": "The rules as a table, with sources"},
  "ARABIC-REVIEW.md": {"description": "The Arabic choices a native speaker should check"},
  "SOURCES.md": {"description": "Grammar references, UAE official usage and library licences"},

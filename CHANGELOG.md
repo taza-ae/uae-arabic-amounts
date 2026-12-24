@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 (2026-12-24)
+
+- New level **disputed** for «مائة وواحد درهم» and «مائة وواحد ألف»: the references give another form, usage is divided
+  and the question is open in ARABIC-REVIEW.md, so the checker no longer calls them wrong.
+- Library scores split accordingly. to-words 7.7.5 has 19 wrong amounts of 1,501 and 236 disputed ones, where 1.0.0 said
+  255 wrong; for whole numbers it has none wrong and 88 disputed. "Right words" and "clean" are unchanged.
+- R15 has the status **choice**, as the open question about it requires; it was marked settled.
+- Three more questions for a native reader: long amounts, the plural of fils, zero.
+
 ## 1.0.0 (2026-12-23)
 
 - 26 Arabic and 4 English rules for writing UAE dirham and fils amounts in words, each with its sources and a
