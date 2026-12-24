@@ -255,7 +255,7 @@ form only would fail correct libraries.
   author  = {{Taza}},
   title   = {uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker},
   url     = {https://github.com/taza-ae/uae-arabic-amounts},
-  version = {1.0.1},
+  version = {1.0.2},
   year    = {2026}
 }
 ```

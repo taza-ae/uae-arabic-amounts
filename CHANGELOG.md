@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-24)
+
+No change to the data, the tables or the code: the release that is archived on Zenodo, so that this work can be cited
+by DOI.
+
 ## 1.0.1 (2026-12-24)
 
 - New level **disputed** for «مائة وواحد درهم» and «مائة وواحد ألف»: the references give another form, usage is divided

@@ -15,7 +15,7 @@ import glob
 
 import pandas as pd
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/uae-arabic-amounts/v1.0.1/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/uae-arabic-amounts/v1.0.2/"
 CREDIT = "Source: Taza (https://taza.ae), uae-arabic-amounts"
 
 
