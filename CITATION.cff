@@ -16,6 +16,7 @@ version: "1.0.2"
 date-released: "2026-12-24"
 url: "https://github.com/taza-ae/uae-arabic-amounts"
 repository-code: "https://github.com/taza-ae/uae-arabic-amounts"
+doi: "10.5281/zenodo.25604630"
 license: CC-BY-4.0
 keywords:
   - Arabic

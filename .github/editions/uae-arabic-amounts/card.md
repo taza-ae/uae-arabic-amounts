@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/uae-arabic-amounts"><img src="img/cover.png" alt="UAE dirham amounts in Arabic and English words: a rule-tagged test set. By Taza." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # UAE dirham amounts in Arabic and English words
@@ -14,6 +16,7 @@ test a number-to-words library, an invoice or contract generator, or a language 
 > `ARABIC-REVIEW.md`.
 
 **[Map of Dubai home prices and rents](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) (checker, command line, library comparison, sources) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/uae-arabic-amounts)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/uae-arabic-amounts)<!--/kaggle-->
 
 ## This edition
@@ -58,3 +61,17 @@ Where references differ, one form is preferred and the others are listed as acce
 ## Credit
 
 `{{CREDIT}}` · Data CC BY 4.0, code MIT.
+
+To cite: Taza, "uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_uae_arabic_amounts,
+  author       = {{Taza}},
+  title        = {uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/uae-arabic-amounts}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), uae-arabic-amounts}
+}
+```

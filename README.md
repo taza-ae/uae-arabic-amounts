@@ -7,6 +7,8 @@
 
 # uae-arabic-amounts: UAE dirham amounts in Arabic and English words, with the grammar rule behind every word
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604630.svg)](https://doi.org/10.5281/zenodo.25604630)
+
 A test set for anything that writes money in words: 1,501 dirham amounts and 1,136 whole numbers, written as UAE
 cheques and contracts write them, in Arabic and in English. Every Arabic word carries the grammar rule that put it
 there, every rule carries its source, and a checker grades any wording as **exact**, **accepted**, **style**,
@@ -28,6 +30,8 @@ in the thousands, and are written like «مائة وواحد درهم», a form 
 <p align="center">
   <img src="figures/library-scores.svg" alt="Bar chart: share of test rows each open library writes with accepted words. Dirham amounts in Arabic: arqam 100%, to-words 83% with 16% disputed and 1% wrong, num2words with dinar words swapped 53%, num2words asked for AED 0% (it writes riyals), num2words2 asked for AED 0% (it refuses). Whole numbers in Arabic: arqam and n2words 100%, to-words 92%, num2words2 72%, num2words 71%, written-number 42%, PyArabic 18%." width="100%">
 </p>
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25604630)
 
 ## A sample
 
@@ -255,6 +259,7 @@ form only would fail correct libraries.
   author  = {{Taza}},
   title   = {uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker},
   url     = {https://github.com/taza-ae/uae-arabic-amounts},
+  doi     = {10.5281/zenodo.25604630},
   version = {1.0.2},
   year    = {2026}
 }
