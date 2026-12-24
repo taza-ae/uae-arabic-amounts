@@ -155,6 +155,39 @@ class Checker(unittest.TestCase):
         self.assertEqual(self.level(2200, "إثنان وعشرون درهماً").level, "style")
         self.assertEqual(self.level(50, "صفر درهم وخمسون فلساً").level, "style")
 
+    def test_disputed_is_not_called_wrong(self):
+        """An open question for a native reader is never reported as somebody's mistake."""
+        for fils, text, rules in [
+            (10100, "مائة وواحد درهم", ["R14"]), (10200, "مائة و اثنان درهم", ["R14"]),
+            (10100000, "مائة وواحد ألف درهم", ["R15"]), (10200200, "مائة واثنان ألف واثنان درهم", ["R14", "R15"]),
+        ]:
+            v = self.level(fils, text)
+            self.assertEqual((v.level, v.rules, v.ok), ("disputed", rules, True), text)
+        self.assertEqual(self.level(101000, "مائة وواحد ألف", kind="number").level, "disputed")
+        self.assertEqual(self.level(10100, "مائة وواحد درهماً").level, "wrong")
+        self.assertEqual(self.level(100200000, "مليون وألفان درهم").level, "wrong")
+        review = open(os.path.join(ROOT, "ARABIC-REVIEW.md"), encoding="utf-8").read()
+        status = {rid: st for rid, _, _, _, _, st in RULES}
+        for rid in ("R14", "R15"):  # asked in the review, so not settled
+            self.assertIn("is disputed | %s |" % rid, review)
+            self.assertEqual(status[rid], "choice")
+
+    def test_readme_scores_match_the_results(self):
+        scores = {(r["task"], r["library"]): r for r in csv.DictReader(
+            open(os.path.join(ROOT, "results", "library-scores.csv"), encoding="utf-8"))}
+        r = scores["amount_ar", "to-words"]
+        readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        self.assertIn("| %s%% | %s%% | %s | %s |" % (r["right_words_pct"], r["clean_pct"], r["disputed"], r["wrong"]), readme)
+        self.assertIn("mistake in %s " % r["wrong"], readme)
+        self.assertIn("the other %s end in 01 or 02" % r["disputed"], readme)
+
+    def test_review_sheet_size_is_the_same_everywhere(self):
+        size = "%d rows" % len(rows("../review/native-review-sheet.csv"))
+        for name in ("README.md", "ARABIC-REVIEW.md", "DATA.md", ".github/ISSUE_TEMPLATE/native-review.yml",
+                     ".github/editions/uae-arabic-amounts/card.md", ".github/editions/uae-arabic-amounts/columns.json"):
+            with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+                self.assertIn(size, f.read(), name)
+
     def test_diagnosis(self):
         cases = [
             (1100, "أحد عشر درهم", ["R22"]),
@@ -189,7 +222,7 @@ class Checker(unittest.TestCase):
                                       cwd=ROOT).decode("utf-8").splitlines()
         self.assertEqual(out, ["فقط ألف وخمسمائة درهم وخمسة فلوس لا غير",
                                "One thousand five hundred dirhams and five fils only"])
-        code = subprocess.call([sys.executable, "-m", "uae_amounts", "check", "101", "مائة وواحد درهم"],
+        code = subprocess.call([sys.executable, "-m", "uae_amounts", "check", "2000", "ألفان درهم"],
                                cwd=ROOT, stdout=subprocess.DEVNULL)
         self.assertEqual(code, 1)
 

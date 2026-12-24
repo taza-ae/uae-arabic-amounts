@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The sheet has 111 rows. Fill in `ok_yes_no`, and `i_would_write` where you would write it differently.
+        The sheet has 108 rows. Fill in `ok_yes_no`, and `i_would_write` where you would write it differently.
         Attach the file or paste the rows you changed. We name reviewers in ARABIC-REVIEW.md only with permission.
   - type: input
     id: background

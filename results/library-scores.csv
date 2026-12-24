@@ -1,20 +1,20 @@
-task,library,version,rows,exact,accepted,style,wrong,error,right_words_pct,clean_pct,top_style_notes,note
-number_ar,arqam,2.0.3,1136,1136,0,0,0,0,100.0,100.0,,JavaScript.
-number_ar,n2words,6.4.0,1136,314,822,0,0,0,100.0,100.0,,JavaScript. Whole numbers only in Arabic.
-number_ar,to-words,7.7.5,1136,1048,0,0,88,0,92.3,92.3,,"JavaScript, locale ar-AE / en-AE."
-number_ar,num2words2,1.1.0,1136,708,68,39,321,0,71.7,68.3,مائة and مئة mixed in one amount (R17) ×39,"Python, a fork of num2words."
-number_ar,num2words,0.5.14,1136,55,2,754,325,0,71.4,5.0,detached waw (R11) ×1057; مائة and مئة mixed in one amount (R17) ×39,Python.
-number_ar,written-number,0.11.1,1136,468,0,10,658,0,42.1,41.2,hamza on اثنان (R26) ×10,JavaScript. Whole numbers only.
-number_ar,pyarabic,0.6.15,1136,17,15,173,931,0,18.0,2.8,detached waw (R11) ×1057; hamza on اثنان (R26) ×50,Python. Whole numbers only.
-amount_ar,arqam,2.0.3,1501,1090,145,266,0,0,100.0,82.3,comma ×266,"JavaScript, with ignoreCountry on (by default it adds «إماراتي» after the currency)."
-amount_ar,arqam-legal,2.0.3,1501,1044,191,266,0,0,100.0,82.3,comma ×266,"arqam with legal: ""full"", its form for cheques and contracts."
-amount_ar,to-words,7.7.5,1501,1147,0,99,255,0,83.0,76.4,zero dirhams written before the fils (R18) ×99,"JavaScript, locale ar-AE / en-AE."
-amount_ar,num2words-dinar-swapped,0.5.14,1501,73,3,722,703,0,53.2,5.1,detached waw (R11) ×1422; مائة and مئة mixed in one amount (R17) ×46,"Asked for Kuwaiti dinars (the closest currency it has), dinar words then swapped for dirham words: this measures its grammar, not its currency list."
-amount_ar,num2words2-dinar-swapped,1.1.0,1501,656,97,46,702,0,53.2,50.2,zero dirhams written before the fils (R18) ×99; مائة and مئة mixed in one amount (R17) ×46,"As above: Kuwaiti dinars, dinar words swapped for dirham words."
-amount_ar,num2words,0.5.14,1501,0,0,0,1501,0,0.0,0.0,detached waw (R11) ×1422,Python. Asked for AED; it has no dirham in Arabic and writes Saudi riyals without a warning.
-amount_ar,num2words2,1.1.0,1501,0,0,0,0,1501,0.0,0.0,,"Python, a fork of num2words. Refuses AED in Arabic (NotImplementedError)."
-amount_ar_genitive,arqam-genitive,2.0.3,1501,1090,145,266,0,0,100.0,82.3,comma ×266,"arqam with ierab: ""jarr""."
-amount_en,arqam,2.0.3,1501,1402,0,99,0,0,100.0,93.4,zero dirhams written before the fils ×99,JavaScript.
-amount_en,num2words2,1.1.0,1501,1136,0,365,0,0,100.0,75.7,'and' in an unusual place (E02) ×266; zero dirhams written before the fils ×99,"Python, a fork of num2words."
-amount_en,to-words,7.7.5,1501,302,442,736,21,0,98.6,49.6,no hyphen in a compound number (E01) ×715; zero dirhams written before the fils ×99,"JavaScript, locale ar-AE / en-AE."
-amount_en,num2words,0.5.14,1501,0,0,0,0,1501,0.0,0.0,,Python. Refuses AED in English (NotImplementedError).
+task,library,version,rows,exact,accepted,style,disputed,wrong,error,right_words_pct,clean_pct,top_style_notes,note
+number_ar,arqam,2.0.3,1136,1136,0,0,0,0,0,100.0,100.0,,JavaScript.
+number_ar,n2words,6.4.0,1136,314,822,0,0,0,0,100.0,100.0,,JavaScript. Whole numbers only in Arabic.
+number_ar,to-words,7.7.5,1136,1048,0,0,88,0,0,92.3,92.3,,"JavaScript, locale ar-AE / en-AE."
+number_ar,num2words2,1.1.0,1136,708,68,39,3,318,0,71.7,68.3,مائة and مئة mixed in one amount (R17) ×39,"Python, a fork of num2words."
+number_ar,num2words,0.5.14,1136,55,2,754,3,322,0,71.4,5.0,detached waw (R11) ×1057; مائة and مئة mixed in one amount (R17) ×39,Python.
+number_ar,written-number,0.11.1,1136,468,0,10,71,587,0,42.1,41.2,hamza on اثنان (R26) ×10,JavaScript. Whole numbers only.
+number_ar,pyarabic,0.6.15,1136,17,15,173,57,874,0,18.0,2.8,detached waw (R11) ×1057; hamza on اثنان (R26) ×50,Python. Whole numbers only.
+amount_ar,arqam,2.0.3,1501,1090,145,266,0,0,0,100.0,82.3,comma ×266,"JavaScript, with ignoreCountry on (by default it adds «إماراتي» after the currency)."
+amount_ar,arqam-legal,2.0.3,1501,1044,191,266,0,0,0,100.0,82.3,comma ×266,"arqam with legal: ""full"", its form for cheques and contracts."
+amount_ar,to-words,7.7.5,1501,1147,0,99,236,19,0,83.0,76.4,zero dirhams written before the fils (R18) ×99,"JavaScript, locale ar-AE / en-AE."
+amount_ar,num2words-dinar-swapped,0.5.14,1501,73,3,722,108,595,0,53.2,5.1,detached waw (R11) ×1422; مائة and مئة mixed in one amount (R17) ×46,"Asked for Kuwaiti dinars (the closest currency it has), dinar words then swapped for dirham words: this measures its grammar, not its currency list."
+amount_ar,num2words2-dinar-swapped,1.1.0,1501,656,97,46,108,594,0,53.2,50.2,zero dirhams written before the fils (R18) ×99; مائة and مئة mixed in one amount (R17) ×46,"As above: Kuwaiti dinars, dinar words swapped for dirham words."
+amount_ar,num2words,0.5.14,1501,0,0,0,0,1501,0,0.0,0.0,detached waw (R11) ×1422,Python. Asked for AED; it has no dirham in Arabic and writes Saudi riyals without a warning.
+amount_ar,num2words2,1.1.0,1501,0,0,0,0,0,1501,0.0,0.0,,"Python, a fork of num2words. Refuses AED in Arabic (NotImplementedError)."
+amount_ar_genitive,arqam-genitive,2.0.3,1501,1090,145,266,0,0,0,100.0,82.3,comma ×266,"arqam with ierab: ""jarr""."
+amount_en,arqam,2.0.3,1501,1402,0,99,0,0,0,100.0,93.4,zero dirhams written before the fils ×99,JavaScript.
+amount_en,num2words2,1.1.0,1501,1136,0,365,0,0,0,100.0,75.7,'and' in an unusual place (E02) ×266; zero dirhams written before the fils ×99,"Python, a fork of num2words."
+amount_en,to-words,7.7.5,1501,302,442,736,0,21,0,98.6,49.6,no hyphen in a compound number (E01) ×715; zero dirhams written before the fils ×99,"JavaScript, locale ar-AE / en-AE."
+amount_en,num2words,0.5.14,1501,0,0,0,0,0,1501,0.0,0.0,,Python. Refuses AED in English (NotImplementedError).

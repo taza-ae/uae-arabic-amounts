@@ -7,7 +7,7 @@
 
 `score` reads a CSV with the columns id,text (ids from data/amounts.csv or
 data/numbers.csv) or fils,text / number,text, and prints how many rows are
-exact, accepted, style or wrong, and which rules the wrong rows break.
+exact, accepted, style, disputed or wrong, and which rules the wrong rows break.
 """
 import argparse
 import csv
@@ -61,7 +61,7 @@ def cmd_check(args):
 
 def cmd_score(args):
     truth, key = _truth(args.task)
-    counts = {"exact": 0, "accepted": 0, "style": 0, "wrong": 0}
+    counts = {"exact": 0, "accepted": 0, "style": 0, "disputed": 0, "wrong": 0}
     by_rule, detail = {}, []
     with open(args.file, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
@@ -75,17 +75,19 @@ def cmd_score(args):
                 sys.exit("each row needs an id or a %s column" % key)
             v = _verdict(args.task, value, row.get("text", ""))
             counts[v.level] += 1
-            for r in v.rules:
+            for r in v.rules if v.level == "wrong" else ():
                 by_rule[r] = by_rule.get(r, 0) + 1
             detail.append([row.get("id", ""), value, row.get("text", ""), v.level, " ".join(v.rules),
                            "; ".join(v.notes), v.closest])
     n = sum(counts.values())
     if not n:
         sys.exit("no rows")
-    ok = n - counts["wrong"]
-    print("%d rows: %d exact, %d accepted, %d style, %d wrong" % (
-        n, counts["exact"], counts["accepted"], counts["style"], counts["wrong"]))
+    ok = n - counts["disputed"] - counts["wrong"]
+    print("%d rows: %d exact, %d accepted, %d style, %d disputed, %d wrong" % (
+        n, counts["exact"], counts["accepted"], counts["style"], counts["disputed"], counts["wrong"]))
     print("right words: %.1f%%   clean: %.1f%%" % (100.0 * ok / n, 100.0 * (counts["exact"] + counts["accepted"]) / n))
+    if by_rule:
+        print("rules behind the wrong rows:")
     for r in sorted(by_rule, key=lambda r: -by_rule[r]):
         print("  %s %-30s %d" % (r, BY_ID[r]["name"], by_rule[r]))
     if args.out:

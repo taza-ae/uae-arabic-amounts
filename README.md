@@ -9,22 +9,24 @@
 
 A test set for anything that writes money in words: 1,501 dirham amounts and 1,136 whole numbers, written as UAE
 cheques and contracts write them, in Arabic and in English. Every Arabic word carries the grammar rule that put it
-there, every rule carries its source, and a checker grades any wording as **exact**, **accepted**, **style** or
-**wrong** and names the rule a wrong word breaks. Seven open libraries were run over it.
+there, every rule carries its source, and a checker grades any wording as **exact**, **accepted**, **style**,
+**disputed** or **wrong** and names the rule a wrong word breaks. Seven open libraries were run over it.
 
 > **The Arabic has not yet been read by a native speaker.** It follows published grammar and UAE official usage,
 > each rule with its source ([RULES.md](RULES.md), [SOURCES.md](SOURCES.md)), and an independent Arabic engine
 > writes an accepted wording for every row. The choices a reader still has to confirm are in
-> [ARABIC-REVIEW.md](ARABIC-REVIEW.md), with a sheet of 111 rows to mark.
+> [ARABIC-REVIEW.md](ARABIC-REVIEW.md), with a sheet of 108 rows to mark.
 
 **Asked for UAE dirhams in Arabic, num2words 0.5.14 writes Saudi riyals for all 1,501 amounts and gives no
-warning.** to-words 7.7.5 has the dirham but writes 101 as «مائة وواحد درهم», and it has a wrong word
-in 255 of the 1,501 amounts. arqam 2.0.3 writes every amount with accepted words ([results](results/library-scores.md)).
+warning.** arqam 2.0.3 writes every amount with accepted words. to-words 7.7.5 writes 1,246 of them with accepted
+words and has a clear mistake in 19 («ألفان درهم» for «ألفا درهم»); the other 236 end in 01 or 02, in the dirhams or
+in the thousands, and are written like «مائة وواحد درهم», a form still waiting for a native reader's verdict
+([results](results/library-scores.md)).
 
 [Rules](RULES.md) · [Library results](#what-the-libraries-get-wrong) · [Score your own](#score-your-own-library) · [Data](DATA.md) · [What a native reader has to confirm](ARABIC-REVIEW.md) · [How to credit](#how-to-credit) · [Dubai rents and prices on taza.ae](https://taza.ae/dubai/)
 
 <p align="center">
-  <img src="figures/library-scores.svg" alt="Bar chart: share of test rows each open library writes with accepted words. Dirham amounts in Arabic: arqam 100%, to-words 83%, num2words with dinar words swapped 53%, num2words asked for AED 0% (it writes riyals), num2words2 asked for AED 0% (it refuses). Whole numbers in Arabic: arqam and n2words 100%, to-words 92%, num2words2 72%, num2words 71%, written-number 42%, PyArabic 18%." width="100%">
+  <img src="figures/library-scores.svg" alt="Bar chart: share of test rows each open library writes with accepted words. Dirham amounts in Arabic: arqam 100%, to-words 83% with 16% disputed and 1% wrong, num2words with dinar words swapped 53%, num2words asked for AED 0% (it writes riyals), num2words2 asked for AED 0% (it refuses). Whole numbers in Arabic: arqam and n2words 100%, to-words 92%, num2words2 72%, num2words 71%, written-number 42%, PyArabic 18%." width="100%">
 </p>
 
 ## A sample
@@ -82,7 +84,7 @@ Arabic-Indic digits, and refuses a Python float.
 | [`uae_amounts/`](uae_amounts) | The reference writer and the checker |
 | [`compare/`](compare) | Scripts that run seven open libraries, and what each wrote for every row |
 | [`results/`](results) | Scores, failures by rule, one failing example per rule and library |
-| [`review/native-review-sheet.csv`](review/native-review-sheet.csv) | 111 rows for a native reader to mark |
+| [`review/native-review-sheet.csv`](review/native-review-sheet.csv) | 108 rows for a native reader to mark |
 | [`ARABIC-REVIEW.md`](ARABIC-REVIEW.md) | The choices made and the questions still open |
 | [`SOURCES.md`](SOURCES.md) | Grammar references, UAE official usage, library licences, with the date each was read |
 | [`DATA.md`](DATA.md) | Every column of every file |
@@ -120,7 +122,8 @@ The full list, with sources, is [RULES.md](RULES.md).
 | exact | the preferred wording | مائة درهم ودرهم |
 | accepted | another wording the references allow | مئة ودرهم واحد |
 | style | the right words, loosely written: a detached «و», a comma, a missing hamza, «مائة» and «مئة» mixed | مائة درهم و درهم |
-| wrong | a word or a form the rules do not allow; the checker names the rules | مائة وواحد درهم → R08, R14 |
+| disputed | one or two counted in place after a hundred or a thousand: the references give another form, usage is divided, and no native reader has settled it yet | مائة وواحد درهم → R14 |
+| wrong | a word or a form the rules do not allow; the checker names the rules | مائة درهم وواحد → R14 |
 
 The checker folds what does not change the reading (tanween marks, extra spaces, «فقط … لا غير»), compares the text
 with every accepted wording, and for a wrong text aligns it with the closest one to find which word differs and
@@ -129,29 +132,30 @@ which rule that word carries.
 ## What the libraries get wrong
 
 Run on 23 December 2026, versions as pinned in [`compare/`](compare). "Right words" counts rows where every word is
-an accepted one; "clean" leaves out rows with a style note.
+an accepted one; "clean" leaves out rows with a style note; "disputed" is the open question of 101 and 101,000 (R14,
+R15), counted neither as right nor as wrong.
 
 **Dirham amounts in Arabic, 1,501 rows**
 
-| Library | Right words | Clean | What happens |
-|---|---|---|---|
-| arqam 2.0.3 | 100.0% | 82.3% | A comma before the fils on 266 rows |
-| to-words 7.7.5 (ar-AE) | 83.0% | 76.4% | «مائة وواحد درهم» for 101, «مائة وواحد ألف درهم» for 101,000 |
-| num2words 0.5.14, dinar words swapped for dirham words | 53.2% | 5.1% | Its grammar measured apart from its currency list: «مائة و واحد», no accusative on fils, «و» detached on 1,422 rows |
-| num2words2 1.1.0, the same way | 53.2% | 50.2% | The same grammar with «و» attached |
-| num2words 0.5.14, asked for AED | 0.0% | 0.0% | Writes «ريال» and «هللة»: Saudi riyals, no warning |
-| num2words2 1.1.0, asked for AED | 0.0% | 0.0% | Refuses: NotImplementedError on every row |
+| Library | Right words | Clean | Disputed | Wrong | What happens |
+|---|---|---|---|---|---|
+| arqam 2.0.3 | 100.0% | 82.3% | 0 | 0 | A comma before the fils on 266 rows |
+| to-words 7.7.5 (ar-AE) | 83.0% | 76.4% | 236 | 19 | Disputed: «مائة وواحد درهم» for 101, «مائة وواحد ألف درهم» for 101,000. Wrong: «ألفان درهم» at the end of a larger amount |
+| num2words 0.5.14, dinar words swapped for dirham words | 53.2% | 5.1% | 108 | 595 | Its grammar measured apart from its currency list: no accusative on fils, «و» detached on 1,422 rows |
+| num2words2 1.1.0, the same way | 53.2% | 50.2% | 108 | 594 | The same grammar with «و» attached |
+| num2words 0.5.14, asked for AED | 0.0% | 0.0% | 0 | 1,501 | Writes «ريال» and «هللة»: Saudi riyals, no warning |
+| num2words2 1.1.0, asked for AED | 0.0% | 0.0% | 0 | 0 | Refuses: NotImplementedError on every row |
 
 **Whole numbers in Arabic, 1,136 rows**
 
-| Library | Right words | Clean |
-|---|---|---|
-| arqam 2.0.3 · n2words 6.4.0 | 100.0% | 100.0% |
-| to-words 7.7.5 | 92.3% | 92.3% |
-| num2words2 1.1.0 | 71.7% | 68.3% |
-| num2words 0.5.14 | 71.4% | 5.0% |
-| written-number 0.11.1 | 42.1% | 41.2% |
-| PyArabic 0.6.15 | 18.0% | 2.8% |
+| Library | Right words | Clean | Disputed | Wrong |
+|---|---|---|---|---|
+| arqam 2.0.3 · n2words 6.4.0 | 100.0% | 100.0% | 0 | 0 |
+| to-words 7.7.5 | 92.3% | 92.3% | 88 | 0 |
+| num2words2 1.1.0 | 71.7% | 68.3% | 3 | 318 |
+| num2words 0.5.14 | 71.4% | 5.0% | 3 | 322 |
+| written-number 0.11.1 | 42.1% | 41.2% | 71 | 587 |
+| PyArabic 0.6.15 | 18.0% | 2.8% | 57 | 874 |
 
 **Dirham amounts in English, 1,501 rows:** arqam 100.0% (clean 93.4%), num2words2 100.0% (75.7%), to-words 98.6%
 (49.6%: "One Fil" on 21 rows, no hyphen in "Twenty One" on 715), num2words 0.0% (it refuses AED in English).
@@ -178,12 +182,13 @@ python -m uae_amounts score my-output.csv --task amount_ar      # or amount_ar_g
 ```
 
 ```
-1501 rows: 1147 exact, 0 accepted, 99 style, 255 wrong
+1501 rows: 1147 exact, 0 accepted, 99 style, 236 disputed, 19 wrong
 right words: 83.0%   clean: 76.4%
-  R14 one-or-two-after-a-round-part  164
-  R08 hundred-thousand-noun          154
-  R12 scale-word-is-a-noun           105
-  ...
+rules behind the wrong rows:
+  R09 dual-in-construct              19
+  R12 scale-word-is-a-noun           19
+  R08 hundred-thousand-noun          3
+  R15 scale-counted-by-101           3
 ```
 
 `--out report.csv` writes the level, the rules and the closest accepted wording for every row. The ids are those of
@@ -212,7 +217,7 @@ right words: 83.0%   clean: 76.4%
 ## Tests
 
 ```sh
-python -m unittest discover -s tests     # 17 tests: hand-written cases, every data row through the checker
+python -m unittest discover -s tests     # 20 tests: hand-written cases, every data row through the checker
 python tools/build.py --check            # the data files are exactly what the rules produce
 python compare/score.py --check          # the published scores are exactly what the saved outputs give
 ```
@@ -227,10 +232,10 @@ and loses its final ن (R09). Alone, the number is «ألفان».
 **Is «مائة» or «مئة» right?** Both. UAE federal legislation writes «مائة»; the language academies prefer «مئة». The
 test set prefers the first and accepts the second; mixing them inside one amount is a style note (R17).
 
-**Is «مائة وواحد درهم» really wrong?** By the grammar references used here, yes: one is not placed before the noun as
-a counting word (R01), and the form that agrees with them is «مائة درهم ودرهم» or «مائة ودرهم» (R14). It is common
-in software. Whether a UAE reader hears it as an error is one of the questions in
-[ARABIC-REVIEW.md](ARABIC-REVIEW.md).
+**Is «مائة وواحد درهم» wrong?** Disputed. The grammar references used here do not place one before the noun as a
+counting word (R01), and the form that agrees with them is «مائة درهم ودرهم» or «مائة ودرهم» (R14). But it is common
+in software, and whether a UAE reader hears an error is one of the questions in
+[ARABIC-REVIEW.md](ARABIC-REVIEW.md). Until that is answered the checker says `disputed`, not `wrong`.
 
 **How should the amount on a UAE cheque begin and end?** With «فقط» before and «لا غير» after, so that nothing can
 be added (R20); in English with "only" at the end. Your bank's own rules come first.
@@ -250,7 +255,7 @@ form only would fail correct libraries.
   author  = {{Taza}},
   title   = {uae-arabic-amounts: UAE dirham amounts in Arabic and English words, a rule-tagged test set and checker},
   url     = {https://github.com/taza-ae/uae-arabic-amounts},
-  version = {1.0.0},
+  version = {1.0.1},
   year    = {2026}
 }
 ```

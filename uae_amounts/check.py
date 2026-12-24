@@ -11,6 +11,9 @@ Levels, from best to worst:
             «درهم» for one dirham, «درهمان اثنان», «مائة ألف وثلاثة آلاف»)
   style     the right words, written loosely: a detached «و», a comma, a
             hamza on «اثنان», a missing or extra «فقط … لا غير»
+  disputed  one or two after a hundred or a thousand counted in place («مائة وواحد درهم»,
+            «مائة وواحد ألف درهم»): the references give another form (R14, R15), usage is
+            divided and no native reader has settled it yet
   wrong     a different word or word form; `rules` names the rules of the
             expected words that were not found
 """
@@ -21,7 +24,7 @@ import unicodedata
 
 from . import arabic, english
 
-LEVELS = ("exact", "accepted", "style", "wrong")
+LEVELS = ("exact", "accepted", "style", "disputed", "wrong")
 
 _MARKS = re.compile("[\u064b-\u0652\u0670\u0640]")  # harakat, tanween, dagger alif, tatweel
 _SPACES = re.compile(r"\s+")
@@ -41,6 +44,7 @@ class Verdict(object):
 
     @property
     def ok(self):
+        """False only for wrong wordings; a disputed one is not called an error."""
         return self.level != "wrong"
 
     def as_dict(self):
@@ -146,6 +150,17 @@ def _narrow(want, got, rules):
     return [r for r in rules if r not in _GENERIC] or list(rules)
 
 
+def _disputed(value, body, case, kind):
+    """The rules a disputed wording leaves open (R14, R15), or [] when the text is not one of them."""
+    want = _fold(body)
+    for options, tokens in arabic.disputed_variants(value, case, kind):
+        if _fold(canon_ar(arabic.text(tokens))) == want:
+            open_rules = {rule for _, rules in tokens for rule in rules}
+            return [rule for key, rule in (("x01", "R14"), ("scale_x01", "R15"))
+                    if options[key] == "counted" and rule in open_rules]
+    return []
+
+
 def check_arabic(fils, text, case="nom", frame=None, kind="amount"):
     """Check Arabic words for an amount in fils (kind="amount") or a whole number (kind="number").
 
@@ -184,6 +199,9 @@ def check_arabic(fils, text, case="nom", frame=None, kind="amount"):
         else:
             notes.append("hamza spelling")
     else:
+        disputed = _disputed(fils, body, case, kind)
+        if disputed:
+            return Verdict("disputed", disputed, notes, preferred, preferred)
         rules, closest = _diagnose(_fold(body).split(" "), [tokens for _, tokens in variants])
         return Verdict("wrong", rules, notes, preferred, closest)
     if [n for n in notes if n != SPLIT_NOTE]:

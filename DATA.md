@@ -41,7 +41,7 @@ the rule). The same table, formatted, is [RULES.md](RULES.md).
 
 Row counts by category, the number of rows with accepted variants, and the seed of the sample.
 
-## review/native-review-sheet.csv (111 rows)
+## review/native-review-sheet.csv (108 rows)
 
 `id`, `amount_aed`, `on_a_cheque`, `in_a_sentence_after_bi_mablagh`, `rules`, and three empty columns for the
 reviewer: `ok_yes_no`, `i_would_write`, `reviewer_note`.
@@ -55,7 +55,7 @@ refused). Tasks: `amount_ar`, `amount_ar_genitive`, `amount_en`, `number_ar`.
 
 | File | Meaning |
 |---|---|
-| `library-scores.csv` | One row per task and library: rows, counts at each level, `right_words_pct`, `clean_pct`, the most common style notes |
+| `library-scores.csv` | One row per task and library: rows, counts at each level (`disputed` is the open question of 101 and 101,000, neither right nor wrong), `right_words_pct`, `clean_pct`, the most common style notes |
 | `library-scores.md` | The same as tables |
 | `failures-by-rule.csv` | For each task, library and rule: wrong rows where the checker named the rule |
 | `failures.md` | One failing example per rule and library |

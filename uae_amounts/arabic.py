@@ -21,6 +21,7 @@ DEFAULTS = {
     "one": "wahid",         # "wahid": درهم واحد; "bare": درهم
     "two": "dual",          # "dual": درهمان; "ithnan": درهمان اثنان
     "scale": "joined",      # "joined": مائة وثلاثة آلاف; "split": مائة ألف وثلاثة آلاف
+    "scale_x01": "repeat",  # مائة ألف وألف; the only accepted form, see DISPUTED
 }
 CHOICES = {
     "hundred": ("مائة", "مئة"),
@@ -30,7 +31,12 @@ CHOICES = {
     "one": ("wahid", "bare"),
     "two": ("dual", "ithnan"),
     "scale": ("joined", "split"),
+    "scale_x01": ("repeat",),
 }
+#: Forms the grammar references do not give but people and software write: «مائة وواحد درهم» and
+#: «مائة وواحد ألف». Whether a UAE reader hears an error is still open (ARABIC-REVIEW.md, cases 3 and 5),
+#: so the checker grades them as "disputed", neither accepted nor wrong.
+DISPUTED = {"x01": ("counted",), "scale_x01": ("counted",)}
 
 
 class AmountError(ValueError):
@@ -169,6 +175,8 @@ def _counted_scale(count, noun, case, followed, opts):
     rest = count % 100
     if rest == 0:
         return _below_1000(count, case, True, opts) + [_tok(forms["sing"], "R12", "R08", *extra)]
+    if rest <= 2 and opts["scale_x01"] == "counted":
+        return _below_1000(count, case, False, opts) + [_tok(forms["sing"], "R12", "R15", *extra)]
     if rest <= 2:
         head = _below_1000(count - rest, case, True, opts) + [_tok(forms["sing"], "R12", "R08", "R15", *extra)]
         if rest == 1:
@@ -249,6 +257,8 @@ def _amount_part(n, noun, case, opts):
         return _join(parts) + [_tok(forms["sing"], "R08", *(("R10",) if compound else ()))]
     if rest <= 2:
         style = opts["x01"]
+        if style == "counted":
+            return number_tokens(n, case, **opts) + [_tok(forms["sing"], "R14")]
         if style == "repeat":
             head = _amount_part(n - rest, noun, case, opts)
             tail = [_tok(forms["sing"], "R14")] if rest == 1 else _add(two, "R14")
@@ -324,12 +334,24 @@ def number_variants(n, case="nom"):
     return _variants(lambda opts: number_tokens(n, case, **opts))
 
 
-def _variants(write):
+@functools.lru_cache(maxsize=4096)
+def disputed_variants(value, case="nom", kind="amount"):
+    """Wordings still waiting for a native reader (see DISPUTED); empty for most amounts."""
+    if kind == "number":
+        write, accepted = (lambda opts: number_tokens(value, case, **opts)), number_variants(value, case)
+    else:
+        write, accepted = (lambda opts: amount_tokens(value, case, False, **opts)), variants(value, case)
+    known = {text(tokens) for _, tokens in accepted}
+    wider = {key: CHOICES[key] + DISPUTED.get(key, ()) for key in CHOICES}
+    return [(opts, tokens) for opts, tokens in _variants(write, wider) if text(tokens) not in known]
+
+
+def _variants(write, choices=CHOICES):
     preferred = write(DEFAULTS)
     base = text(preferred)
     # only the options that change this wording are worth combining
-    active = [key for key in CHOICES
-              if any(text(write(dict(DEFAULTS, **{key: value}))) != base for value in CHOICES[key][1:])]
+    active = [key for key in choices
+              if any(text(write(dict(DEFAULTS, **{key: value}))) != base for value in choices[key][1:])]
     seen, out = {base}, [(dict(DEFAULTS), preferred)]
 
     def walk(i, current):
@@ -340,7 +362,7 @@ def _variants(write):
                 seen.add(key)
                 out.append((dict(current), tokens))
             return
-        for value in CHOICES[active[i]]:
+        for value in choices[active[i]]:
             walk(i + 1, dict(current, **{active[i]: value}))
 
     walk(0, dict(DEFAULTS))
@@ -352,7 +374,7 @@ def _options(options):
     for key, value in options.items():
         if key not in CHOICES:
             raise AmountError("unknown option: %s" % key)
-        if value not in CHOICES[key]:
+        if value not in CHOICES[key] + DISPUTED.get(key, ()):
             raise AmountError("%s must be one of %s" % (key, ", ".join(CHOICES[key])))
         opts[key] = value
     return opts

@@ -62,13 +62,15 @@ RULES = [
      "أحد عشر ألف درهم؛ اثنا عشر ألفاً وخمسمائة درهم", "G6", "settled"),
     ("R14", "one-or-two-after-a-round-part",
      "When the amount ends in 01 or 02 after a round part, the round part takes the noun and the "
-     "one or two dirhams are added after it. «مائة ودرهم» and «مائة ودرهم واحد» are accepted.",
+     "one or two dirhams are added after it. «مائة ودرهم» and «مائة ودرهم واحد» are accepted; "
+     "«مائة وواحد درهم» is disputed until a native reader settles it.",
      "مائة درهم ودرهم، ألف درهم ودرهمان", "G1 G6", "choice"),
     ("R15", "scale-counted-by-101",
      "A scale word counted by a number ending in 01 or 02 follows the round part and is repeated "
      "for the one or two, so that the words cannot be read as another number. Repeating it after "
-     "any hundreds (مائة ألف وثلاثة آلاف for 103,000) is accepted.",
-     "مائة ألف وألف (101,000)، مائة ألف وألفان (102,000)", "G6", "settled"),
+     "any hundreds (مائة ألف وثلاثة آلاف for 103,000) is accepted; «مائة وواحد ألف» is disputed "
+     "until a native reader settles it.",
+     "مائة ألف وألف (101,000)، مائة ألف وألفان (102,000)", "G6", "choice"),
     ("R16", "hundreds-in-one-word",
      "300 to 900 are written as one word.",
      "ثلاثمائة، ثمانمائة", "G8", "settled"),

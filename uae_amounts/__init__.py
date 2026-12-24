@@ -5,7 +5,7 @@ from .arabic import AmountError, MAX_FILS
 from .check import LEVELS, Verdict, check_arabic, check_english
 from .rules import RULES
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["arabic", "english", "AmountError", "MAX_FILS", "LEVELS", "Verdict", "check_arabic",
            "check_english", "RULES", "to_fils", "format_aed"]
 
