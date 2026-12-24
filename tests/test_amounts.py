@@ -188,6 +188,16 @@ class Checker(unittest.TestCase):
             with open(os.path.join(ROOT, name), encoding="utf-8") as f:
                 self.assertIn(size, f.read(), name)
 
+    def test_every_column_of_the_editions_is_described(self):
+        folder = os.path.join(ROOT, ".github", "editions", "uae-arabic-amounts")
+        with open(os.path.join(folder, "edition.json"), encoding="utf-8") as f:
+            files = [n for n in json.load(f)["files"] if n.endswith(".csv")]
+        with open(os.path.join(folder, "columns.json"), encoding="utf-8") as f:
+            described = json.load(f)
+        for name in files:
+            with open(os.path.join(ROOT, name), encoding="utf-8", newline="") as f:
+                self.assertEqual(set(next(csv.reader(f))), set(described[os.path.basename(name)]["columns"]), name)
+
     def test_diagnosis(self):
         cases = [
             (1100, "أحد عشر درهم", ["R22"]),

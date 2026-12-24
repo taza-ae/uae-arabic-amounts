@@ -217,7 +217,7 @@ rules behind the wrong rows:
 ## Tests
 
 ```sh
-python -m unittest discover -s tests     # 20 tests: hand-written cases, every data row through the checker
+python -m unittest discover -s tests     # 21 tests: hand-written cases, every data row through the checker
 python tools/build.py --check            # the data files are exactly what the rules produce
 python compare/score.py --check          # the published scores are exactly what the saved outputs give
 ```

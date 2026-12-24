@@ -17,7 +17,9 @@
    "en_rules": "Ids of the English rules used"
   }
  },
- "amounts.jsonl": {"description": "The same amounts, one JSON object each, with the rule ids of every Arabic word"},
+ "amounts.jsonl": {
+  "description": "The same amounts, one JSON object each, with the rule ids of every Arabic word"
+ },
  "numbers.csv": {
   "description": "1,136 whole numbers with no currency in Arabic and English words",
   "columns": {
@@ -62,15 +64,56 @@
    "note": "How the library was called"
   }
  },
- "failures-by-rule.csv": {"description": "For each task, library and rule: wrong rows where the checker named the rule"},
- "native-review-sheet.csv": {"description": "108 rows for a native reader to mark"},
- "RULES.md": {"description": "The rules as a table, with sources"},
- "ARABIC-REVIEW.md": {"description": "The Arabic choices a native speaker should check"},
- "SOURCES.md": {"description": "Grammar references, UAE official usage and library licences"},
- "DATA.md": {"description": "Data dictionary"},
- "LICENSE-DATA.md": {"description": "Licence (CC BY 4.0 for data and text)"},
- "CHANGELOG.md": {"description": "Changes by release"},
- "CITATION.cff": {"description": "How to cite"},
- "llms.txt": {"description": "Short summary for AI assistants"},
- "NOTICE": {"description": "Source and credit notice"}
+ "failures-by-rule.csv": {
+  "description": "For each task, library and rule: wrong rows where the checker named the rule",
+  "columns": {
+   "task": "What was asked for: amount_ar, amount_ar_genitive, amount_en or number_ar",
+   "library": "Library tested",
+   "version": "Version of the library",
+   "rule": "Rule id, as in rules.csv",
+   "rule_name": "Short name of the rule",
+   "wrong_rows": "Wrong rows where the checker named this rule; a row can name more than one",
+   "share_of_rows_pct": "The same as a share of all rows of the task, in per cent"
+  }
+ },
+ "native-review-sheet.csv": {
+  "description": "108 rows for a native reader to mark",
+  "columns": {
+   "id": "Row id in amounts.csv",
+   "amount_aed": "Amount in dirhams, with two decimals for fils",
+   "on_a_cheque": "The Arabic wording as it would stand on a cheque",
+   "in_a_sentence_after_bi_mablagh": "The Arabic wording inside a sentence, in the genitive",
+   "rules": "Ids of the grammar rules the wording uses",
+   "ok_yes_no": "For the reader: is the wording right; empty until reviewed",
+   "i_would_write": "For the reader: the wording they would use instead; empty until reviewed",
+   "reviewer_note": "For the reader: any remark; empty until reviewed"
+  }
+ },
+ "RULES.md": {
+  "description": "The rules as a table, with sources"
+ },
+ "ARABIC-REVIEW.md": {
+  "description": "The Arabic choices a native speaker should check"
+ },
+ "SOURCES.md": {
+  "description": "Grammar references, UAE official usage and library licences"
+ },
+ "DATA.md": {
+  "description": "Data dictionary"
+ },
+ "LICENSE-DATA.md": {
+  "description": "Licence (CC BY 4.0 for data and text)"
+ },
+ "CHANGELOG.md": {
+  "description": "Changes by release"
+ },
+ "CITATION.cff": {
+  "description": "How to cite"
+ },
+ "llms.txt": {
+  "description": "Short summary for AI assistants"
+ },
+ "NOTICE": {
+  "description": "Source and credit notice"
+ }
 }
