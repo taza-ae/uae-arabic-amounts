@@ -31,7 +31,7 @@ in the thousands, and are written like «مائة وواحد درهم», a form 
   <img src="figures/library-scores.svg" alt="Bar chart: share of test rows each open library writes with accepted words. Dirham amounts in Arabic: arqam 100%, to-words 83% with 16% disputed and 1% wrong, num2words with dinar words swapped 53%, num2words asked for AED 0% (it writes riyals), num2words2 asked for AED 0% (it refuses). Whole numbers in Arabic: arqam and n2words 100%, to-words 92%, num2words2 72%, num2words 71%, written-number 42%, PyArabic 18%." width="100%">
 </p>
 
-**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25604630)
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25604630) · [Hugging Face](https://huggingface.co/datasets/taza-ae/uae-arabic-amounts) · [Kaggle](https://www.kaggle.com/datasets/tazaae/uae-arabic-amounts)
 
 ## A sample
 
