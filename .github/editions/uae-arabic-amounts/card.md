@@ -58,6 +58,12 @@ source: number and noun agreement (درهم واحد، درهمان، ثلاثة
 Where references differ, one form is preferred and the others are listed as accepted. Dirhams and fils only, up to
 999,999,999,999.99; nominative and genitive only; no vowel marks apart from the tanween of the accusative.
 
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
+
 ## Credit
 
 `{{CREDIT}}` · Data CC BY 4.0, code MIT.
