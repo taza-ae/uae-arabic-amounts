@@ -10,21 +10,21 @@ repository. Source: Taza (https://taza.ae), uae-arabic-amounts.
 
 | Key | Source | Used for |
 |---|---|---|
-| G1 | King Saud University, College of Humanities and Social Sciences, «العدد وأحكامه» — http://chss.ksu.edu.sa/en/node/5243 | One and two need no counted noun and follow the noun as adjectives; the four forms of the counted noun |
-| G2 | Al Jazeera Learning Arabic, «أحكام العدد والمعدود» — https://learning.aljazeera.net/ar/node/19761 | Plural after 3 to 10, accusative singular after 11 to 99, genitive singular after hundred, thousand, million, billion; اثنا / اثني عشر; tens in ـون / ـين |
-| G3 | University of Anbar, «قواعد العدد والمعدود» (PDF) — https://www.uoanbar.edu.iq/eStoreImages/Bank/5253.pdf | Gender of 3 to 10 judged by the singular of the noun; 13 to 19 |
-| G4 | «قواعد كتابة الأرقام بالحروف بالعربية», a guide to writing cheque amounts — https://cheques-egypt.com/blog/قواعد-كتابة-الأرقام-بالحروف-بالعربية | In a compound number the last number word decides the form of the noun |
-| G5 | Marwan al-Bawwab and Hassan al-Tayyan, «كراسة قواعد العدد والمعدود», Kuwait Ministry of Awqaf, 2014 — https://www.alukah.net/library/0/103375/ | The same three cases; hundreds; order of the parts |
-| G6 | Mohsen Alyafei, tafqit and its successor arqam (MIT), README and manual — https://github.com/MohsenAlyafei/tafqit, https://github.com/MohsenAlyafei/arqam, https://arqampro.com/docs/manual.html | Dual in construct before a noun (ألفا ريال); «ألفاً» only when «و» follows; «مائة ألف وألف» so the words cannot be misread; «واحد» and «اثنان» after the noun in the cheque form; nominative on cheques; مليار and بليون |
-| G7 | UAE legislation portal: «(2,000) ألفا درهم» and «200 (مائتا) درهم» in federal texts — https://uaelegislation.gov.ae/ar/legislations/2243/modifications, https://uaelegislation.gov.ae/ar/legislations/4256/modifications; Decree-Law 6/2025, art. 52 — https://uaelegislation.gov.ae/ar/legislations/3284 | UAE official usage: the dual loses its ن before the noun; the spelling «مائة» |
-| G8 | Muhammad Eid, «النحو المصفى» — https://shamela.ws/book/2099/704 | ثلاثمائة … ثمانمائة … تسعمائة written as one word |
-| G10 | Central Bank of the UAE, pages on banknotes and coins — https://centralbank.ae/ar/our-operations/currency-and-coins/circulated-currency/, https://centralbank.ae/ar/museum/ | «10 دراهم», «50 درهماً», «10 فلوس», «50 فلساً»: the UAE plural «فلوس» and the tanween on the alif |
-| G11 | Arabic Wikipedia, «تفقيط» — https://ar.wikipedia.org/wiki/تفقيط | What «فقط … لا غير» is for |
-| G12 | tafqit.com, FAQ — https://tafqit.com/ | «فقط» before and «لا غير» after the whole amount, fils included |
-| G13 | Lisan al-Arab, entry «فلس» — https://www.islamweb.net/ar/library/content/122/6329/فلس | «أفلس» as the plural of paucity, «فلوس» for larger counts |
-| G14 | King Saud University, College of Humanities and Social Sciences, «أساسيات الكتابة العربية» — http://chss.ksu.edu.sa/en/node/4985 | The ten nouns that begin with a connecting alif, among them اثنان and اثنتان; the alif of tanween |
-| G15 | Cambridge Dictionary blog, "How to say numbers" — https://dictionaryblog.cambridge.org/2016/08/31/one-thousand-one-hundred-and-ninety-three-how-to-say-numbers-1/ | British "and" after hundred and before a last part under 100 |
-| G16 | Grammarly, "Hyphens in compound numbers" — https://www.grammarly.com/blog/punctuation-capitalization/hyphen-in-compound-numbers/ | twenty-one … ninety-nine |
+| G1 | King Saud University, College of Humanities and Social Sciences, «العدد وأحكامه»: http://chss.ksu.edu.sa/en/node/5243 | One and two need no counted noun and follow the noun as adjectives; the four forms of the counted noun |
+| G2 | Al Jazeera Learning Arabic, «أحكام العدد والمعدود»: https://learning.aljazeera.net/ar/node/19761 | Plural after 3 to 10, accusative singular after 11 to 99, genitive singular after hundred, thousand, million, billion; اثنا / اثني عشر; tens in ـون / ـين |
+| G3 | University of Anbar, «قواعد العدد والمعدود» (PDF): https://www.uoanbar.edu.iq/eStoreImages/Bank/5253.pdf | Gender of 3 to 10 judged by the singular of the noun; 13 to 19 |
+| G4 | «قواعد كتابة الأرقام بالحروف بالعربية», a guide to writing cheque amounts: https://cheques-egypt.com/blog/قواعد-كتابة-الأرقام-بالحروف-بالعربية | In a compound number the last number word decides the form of the noun |
+| G5 | Marwan al-Bawwab and Hassan al-Tayyan, «كراسة قواعد العدد والمعدود», Kuwait Ministry of Awqaf, 2014: https://www.alukah.net/library/0/103375/ | The same three cases; hundreds; order of the parts |
+| G6 | Mohsen Alyafei, tafqit and its successor arqam (MIT), README and manual: https://github.com/MohsenAlyafei/tafqit, https://github.com/MohsenAlyafei/arqam, https://arqampro.com/docs/manual.html | Dual in construct before a noun (ألفا ريال); «ألفاً» only when «و» follows; «مائة ألف وألف» so the words cannot be misread; «واحد» and «اثنان» after the noun in the cheque form; nominative on cheques; مليار and بليون |
+| G7 | UAE legislation portal: «(2,000) ألفا درهم» and «200 (مائتا) درهم» in federal texts: https://uaelegislation.gov.ae/ar/legislations/2243/modifications, https://uaelegislation.gov.ae/ar/legislations/4256/modifications; Decree-Law 6/2025, art. 52: https://uaelegislation.gov.ae/ar/legislations/3284 | UAE official usage: the dual loses its ن before the noun; the spelling «مائة» |
+| G8 | Muhammad Eid, «النحو المصفى»: https://shamela.ws/book/2099/704 | ثلاثمائة … ثمانمائة … تسعمائة written as one word |
+| G10 | Central Bank of the UAE, pages on banknotes and coins: https://centralbank.ae/ar/our-operations/currency-and-coins/circulated-currency/, https://centralbank.ae/ar/museum/ | «10 دراهم», «50 درهماً», «10 فلوس», «50 فلساً»: the UAE plural «فلوس» and the tanween on the alif |
+| G11 | Arabic Wikipedia, «تفقيط»: https://ar.wikipedia.org/wiki/تفقيط | What «فقط … لا غير» is for |
+| G12 | tafqit.com, FAQ: https://tafqit.com/ | «فقط» before and «لا غير» after the whole amount, fils included |
+| G13 | Lisan al-Arab, entry «فلس»: https://www.islamweb.net/ar/library/content/122/6329/فلس | «أفلس» as the plural of paucity, «فلوس» for larger counts |
+| G14 | King Saud University, College of Humanities and Social Sciences, «أساسيات الكتابة العربية»: http://chss.ksu.edu.sa/en/node/4985 | The ten nouns that begin with a connecting alif, among them اثنان and اثنتان; the alif of tanween |
+| G15 | Cambridge Dictionary blog, "How to say numbers": https://dictionaryblog.cambridge.org/2016/08/31/one-thousand-one-hundred-and-ninety-three-how-to-say-numbers-1/ | British "and" after hundred and before a last part under 100 |
+| G16 | Grammarly, "Hyphens in compound numbers": https://www.grammarly.com/blog/punctuation-capitalization/hyphen-in-compound-numbers/ | twenty-one … ninety-nine |
 
 G9 is not used: in `dubai-rent-cheques` that key is the num2words issue tracker, which is a list of defects, not a
 grammar source. The Cairo Academy's preference for «مئة» and the two-word «ثلاث مئة» was seen as a search snippet
